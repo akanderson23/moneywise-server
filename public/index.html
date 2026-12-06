@@ -42,7 +42,7 @@
                     <div>
                         <h3>Add a Course</h3>
                         <code>/api/courses</code>
-                        <p>Send a new course as JSON. It is checked with Joi, then added to the list and returned with its new <code>_id</code> and image.</p>
+                        <p>Send a new course as form data with a picture. It is checked with Joi, saved to MongoDB, and returned with its new <code>_id</code> and <code>img_name</code>.</p>
                         <ul class="rules">
                             <li><code>title</code> 3 to 60 characters</li>
                             <li><code>category</code> Budgeting, Investing, Debt, Retirement, or Taxes</li>
@@ -51,6 +51,7 @@
                             <li><code>lessons</code> whole number from 1 to 50</li>
                             <li><code>level</code> Beginner, Intermediate, or Advanced</li>
                             <li><code>description</code> 10 to 200 characters</li>
+                            <li><code>img</code> JPG, PNG, WebP, or GIF up to 5 MB</li>
                         </ul>
                     </div>
                 </div>
@@ -59,7 +60,7 @@
                     <div>
                         <h3>Edit a Course</h3>
                         <code>/api/courses/:id</code>
-                        <p>Send the course's updated details as JSON. They are checked with the same Joi rules as adding a course, then the course with that <code>_id</code> is updated and returned.</p>
+                        <p>Send the course's updated details as form data. They are checked with the same Joi rules as adding a course, then saved to MongoDB. The <code>img</code> is optional, and the old picture is kept if you leave it out.</p>
                     </div>
                 </div>
                 <div class="request">
@@ -67,7 +68,7 @@
                     <div>
                         <h3>Delete a Course</h3>
                         <code>/api/courses/:id</code>
-                        <p>Removes the course with that <code>_id</code> and returns the course that was deleted.</p>
+                        <p>Removes the course with that <code>_id</code> from MongoDB and returns the course that was deleted.</p>
                     </div>
                 </div>
             </div>
@@ -76,7 +77,7 @@
         <section id="fields">
             <div class="container">
                 <h2>Course Images</h2>
-                <p>Each course has an <code>img_name</code> such as <a href="/images/course-budgeting.svg">images/course-budgeting.svg</a>. Add it to the end of this server's address to load the picture.</p>
+                <p>Each course has an <code>img_name</code> such as <a href="/images/course-budgeting.svg">images/course-budgeting.svg</a>. Add it to the end of this server's address to load the picture. New pictures are saved in the <code>uploads</code> folder.</p>
             </div>
         </section>
     </main>
